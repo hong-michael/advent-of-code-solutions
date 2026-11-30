@@ -7,7 +7,10 @@ Add helpers as you find yourself rewriting the same parsing code; see template.p
     python solution.py sample.txt   # just solves a different file, no checks
 """
 import bisect
+import functools
 import heapq
+import itertools
+import math
 import re
 import sys
 from pathlib import Path

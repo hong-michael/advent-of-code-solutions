@@ -6,7 +6,10 @@ Copy this file into a day folder (e.g. 2025/day01/solution.py), then fill in par
     python solution.py sample.txt   # just solves a different file, no checks
 """
 import bisect
+import functools
 import heapq
+import itertools
+import math
 import re
 import sys
 from collections import Counter, defaultdict, deque
