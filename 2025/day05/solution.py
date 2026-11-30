@@ -48,17 +48,11 @@ def part1(data):
         else:
             queries.append(int(line))
 
-    # print(f'intervals: {intervals}')
-    # print(f'queries: {queries}')
-
     intervals.sort(key=lambda x: x[0])
     merged_starts, merged_ends = [], []
     prev_start, prev_end = intervals[0]
 
-    # print(f'sorted intervals: {intervals}')
-
     for start, end in intervals:
-        # print(f'start: {start}, end: {end}')
         if start <= prev_end:
             prev_end = max(prev_end, end)
         else:
@@ -68,9 +62,6 @@ def part1(data):
 
     merged_starts.append(prev_start)
     merged_ends.append(prev_end)
-
-    # print(f'merged_starts: {merged_starts}')
-    # print(f'merged_ends: {merged_ends}')
 
     for q in queries:
         idx = bisect.bisect_right(merged_starts, q)
@@ -98,17 +89,11 @@ def part2(data):
         else:
             queries.append(int(line))
 
-    # print(f'intervals: {intervals}')
-    # print(f'queries: {queries}')
-
     intervals.sort(key=lambda x: x[0])
     merged_starts, merged_ends = [], []
     prev_start, prev_end = intervals[0]
 
-    # print(f'sorted intervals: {intervals}')
-
     for start, end in intervals:
-        # print(f'start: {start}, end: {end}')
         if start <= prev_end:
             prev_end = max(prev_end, end)
         else:
