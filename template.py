@@ -5,6 +5,8 @@ Copy this file into a day folder (e.g. 2025/day01/solution.py), then fill in par
     python solution.py              # checks EXAMPLES, then solves input.txt
     python solution.py sample.txt   # just solves a different file, no checks
 """
+import bisect
+import heapq
 import re
 import sys
 from collections import Counter, defaultdict, deque
