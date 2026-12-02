@@ -13,6 +13,7 @@ import itertools
 import math
 import re
 import sys
+import collections
 from pathlib import Path
 
 
@@ -36,12 +37,40 @@ def parse(text):
 
 
 def part1(data):
-    result = 0
+    result = 1
+    counts = collections.Counter()
+
+    for d in data:
+        counts[int(d)] += 1
+    
+    heap = []
+
+    for val in counts:
+        heapq.heappush(heap, (-counts[val], val))
+
+    for i in range(3):
+        c, v = heapq.heappop(heap)
+        result *= v
+
     return result
 
 
 def part2(data):
-    result = 0
+    result = 1
+    counts = collections.Counter()
+
+    for d in data:
+        counts[int(d)] += 1
+    
+    heap = []
+
+    for val in counts:
+        heapq.heappush(heap, (counts[val], val))
+
+    for i in range(3):
+        c, v = heapq.heappop(heap)
+        result *= v
+
     return result
 
 
@@ -49,7 +78,7 @@ def part2(data):
 # Leave an answer as None to skip checking that part (e.g. before part 2 is unlocked).
 # If part 2 uses a different example, add it as another entry: "sample2.txt": (None, 42)
 EXAMPLES = {
-    "sample.txt": (None, None),
+    "sample.txt": (186276, 193050),
 }
 
 
