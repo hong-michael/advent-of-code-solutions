@@ -76,7 +76,7 @@ Both templates can check your code against the puzzle's example first: save the 
 | Day | Puzzle | Solution |
 | --- | --- | --- |
 | 1 | [Secret Entrance](https://adventofcode.com/2025/day/1) | [solution.py](2025/day01/solution.py) |
-| 2 | [Gift Shop](https://adventofcode.com/2025/day/2) | |
+| 2 | [Gift Shop](https://adventofcode.com/2025/day/2) | [solution.py](2025/day02/solution.py) |
 | 3 | [Lobby](https://adventofcode.com/2025/day/3) | [solution.py](2025/day03/solution.py) |
 | 4 | [Printing Department](https://adventofcode.com/2025/day/4) | [solution.py](2025/day04/solution.py) |
 | 5 | [Cafeteria](https://adventofcode.com/2025/day/5) | [solution.py](2025/day05/solution.py) |
