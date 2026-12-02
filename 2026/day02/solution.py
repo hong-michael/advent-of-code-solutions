@@ -38,11 +38,49 @@ def parse(text):
 
 def part1(data):
     result = 0
+    letters = "roygbv"
+    adj_list = defaultdict(int)
+    curr = "r"
+
+    for i in range(6):
+        for j in range(i, 6):
+            if i == j:
+                adj_list[(letters[i], letters[j])] = 6
+            else:
+                adj_list[(letters[i], letters[j])] = j - i 
+                adj_list[(letters[j], letters[i])] = 6 - j + i 
+
+    for d in data[0]:
+        result += adj_list[(curr, d)]
+        curr = d
+
     return result
 
 
 def part2(data):
     result = 0
+    letters = "roygbv"
+    adj_list = defaultdict(int)
+    curr = "r"
+    counts = Counter(data[0])
+
+    for i in range(6):
+        for j in range(i, 6):
+            if i == j:
+                adj_list[(letters[i], letters[j])] = 6
+            else:
+                adj_list[(letters[i], letters[j])] = j - i 
+                adj_list[(letters[j], letters[i])] = 6 - j + i 
+
+    if counts["r"] > 0:
+        result += counts["r"] * 6
+
+    for char in letters[5:0:-1]:
+        while counts[char] > 0:
+            result += adj_list[(curr, char)]
+            counts[char] -= 1
+            curr = char
+
     return result
 
 
