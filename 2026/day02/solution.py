@@ -72,14 +72,15 @@ def part2(data):
                 adj_list[(letters[i], letters[j])] = j - i 
                 adj_list[(letters[j], letters[i])] = 6 - j + i 
 
-    if counts["r"] > 0:
-        result += counts["r"] * 6
+    result += counts["r"] * 6
 
     for char in letters[5:0:-1]:
-        while counts[char] > 0:
+        if counts[char] > 0:
             result += adj_list[(curr, char)]
             counts[char] -= 1
             curr = char
+
+        result += counts[char] * 6
 
     return result
 
