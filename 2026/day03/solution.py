@@ -38,11 +38,52 @@ def parse(text):
 
 def part1(data):
     result = 0
+    grid = [[char for char in d] for d in data]
+    num_rows, num_cols = len(grid), len(grid[0])
+
+    for r in range(num_rows):
+        for c in range(num_cols):
+            if grid[r][c] == '#':
+                side = 1
+
+                while r + side in range(num_rows) and c + side in range(num_cols):
+                    if (grid[r][c + side] == '#' and grid[r + side][c] == '#' and 
+                        grid[r + side][c + side] == '#'):
+                        result += 1
+                    
+                    side += 1
+
     return result
 
 
 def part2(data):
     result = 0
+    grid = [[char for char in d] for d in data]
+    num_rows, num_cols = len(grid), len(grid[0])
+
+    for r in range(num_rows):
+        for c in range(num_cols):
+            # Start with possible squares originating from (r, c) and try all rotations
+            side = 1
+
+            while r + side in range(num_rows) and c + side in range(num_cols):
+                p1 = (r, c)  
+                p2 = (r, c + side)
+                p3 = (r + side, c)
+                p4 = (r + side, c + side)
+
+                for rotation in range(side):
+                    if (grid[p1[0]][p1[1]] == '#' and grid[p2[0]][p2[1]] == '#'
+                        and grid[p3[0]][p3[1]] == '#' and grid[p4[0]][p4[1]] == '#'):
+                        result += 1
+                    
+                    p1 = (p1[0], p1[1] + 1)
+                    p2 = (p2[0] + 1, p2[1])
+                    p3 = (p3[0] - 1, p3[1])
+                    p4 = (p4[0], p4[1] - 1)
+
+                side += 1   
+                
     return result
 
 
@@ -50,7 +91,7 @@ def part2(data):
 # Leave an answer as None to skip checking that part (e.g. before part 2 is unlocked).
 # If part 2 uses a different example, add it as another entry: "sample2.txt": (None, 42)
 EXAMPLES = {
-    "sample.txt": (None, None),
+    "sample.txt": (None, 6),
 }
 
 
